@@ -10,6 +10,9 @@
 ### Technical Details
 - `usr/bin/kiro-niri-noctalia-session` calls `kiro-seed-config .config/kiro-niri-noctalia` (kiro-system-files, guarded) before `exec niri-session`.
 
+- Tested on picard (26.12-0x from nemesis_repo): break test 0 FAIL; real login as a second user without the config:
+  niri and Noctalia up, the config created at login.
+
 ### Files Modified
 - `usr/bin/kiro-niri-noctalia-session`
 - `CLAUDE.md`, `README.md`, `CHANGELOG.md`
