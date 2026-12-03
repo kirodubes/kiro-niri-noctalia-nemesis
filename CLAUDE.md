@@ -1,5 +1,16 @@
 # kiro-niri — Claude project instructions
 
+**This is kiro-niri-noctalia-nemesis, the testing twin of `~/KIRO/kiro-niri-noctalia`** (cloned with full history from production `bf340ba`,
+2026-12-03). Package `kiro-niri-noctalia-nemesis` (recipe `~/KIRO-PKG-BUILD-APPS/kiro-niri-noctalia-nemesis`, flow `flow-kiro-niri-noctalia-nemesis`,
+nemesis_repo) provides/conflicts `kiro-niri-noctalia`: an opt-in swap, never on an ISO list. Every change to this edition is
+tested here first (Erik, 2026-12-03: a `-nemesis` twin for every tiling WM). **Hold:** nothing goes to production
+until Erik promotes all KiroTux ISOs at once, after considerable testing.
+
+**Sync production → twin before every flow:** `git fetch production && git merge production/main` (remote
+`production` = `~/KIRO/kiro-niri-noctalia`). **Differs from production:** `usr/bin/kiro-niri-noctalia-session` calls `kiro-seed-config .config/kiro-niri-noctalia` (kiro-system-files, guarded) before `exec niri-session`. Study: Kiro-HQ
+`STUDIES/TWM-CONFIG-FOLDER-STUDY.md`; test plan `Kirotux/TWM-TWINS-TESTPLAN.md`. **Break test** every round:
+`~/.bin/kirotux-break-test.sh --host <box-ip> kiro-niri-noctalia-nemesis`.
+
 ## Overview
 Config package for the **Kiro niri edition** — the scrollable-tiling member of the KIROTUX
 Wayland line (sibling to [kiro-hyprland](../kiro-hyprland/CLAUDE.md)). Public, open-core, shipped

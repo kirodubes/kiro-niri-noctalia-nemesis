@@ -1,5 +1,7 @@
 # kiro-niri
 
+> **Testing twin** of [kiro-niri-noctalia](https://github.com/kirodubes/kiro-niri-noctalia): installs instead of it (`provides`/`conflicts`) to test changes before they reach the released edition. Not for daily use.
+
 The **niri desktop edition** of Kiro — the scrollable-tiling member of the Kiro Wayland line (sibling to [kiro-hyprland](https://github.com/kirodubes/kiro-hyprland)).
 
 ## What it is

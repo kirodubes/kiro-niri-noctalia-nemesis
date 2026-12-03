@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026.12.03
+
+### What Changed
+- New testing twin `kiro-niri-noctalia-nemesis` (opt-in, not on any ISO), cloned with full history from
+  production `bf340ba`. First change: a user without the edition's config (made before it was installed, or a
+  deleted folder) gets it at login; before, niri then runs on its built-in config: no Noctalia, no Kiro keys.
+
+### Technical Details
+- `usr/bin/kiro-niri-noctalia-session` calls `kiro-seed-config .config/kiro-niri-noctalia` (kiro-system-files, guarded) before `exec niri-session`.
+
+### Files Modified
+- `usr/bin/kiro-niri-noctalia-session`
+- `CLAUDE.md`, `README.md`, `CHANGELOG.md`
+
 ## 2026.12.02
 
 ### What Changed
