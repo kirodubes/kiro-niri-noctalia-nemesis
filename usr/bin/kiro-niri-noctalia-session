@@ -23,4 +23,8 @@ NIRI_CONFIG="$HOME/.config/kiro-niri-noctalia/config.kdl"
 export NIRI_CONFIG
 systemctl --user set-environment "NIRI_CONFIG=$NIRI_CONFIG" 2>/dev/null || true
 
+# A user made before this edition was installed has no config: kiro-seed-config (kiro-system-files) copies it
+# from /etc/skel when missing; guarded, since this package does not depend on kiro-system-files.
+[ -x /usr/local/bin/kiro-seed-config ] && /usr/local/bin/kiro-seed-config .config/kiro-niri-noctalia || true
+
 exec niri-session "$@"
