@@ -8,6 +8,9 @@
   kiro-system-files ships /etc/alacritty/alacritty.toml, noctalia's apply.sh no longer creates a user config (it
   would hide that file), so the terminal lost the noctalia colours. A config that apply.sh broke earlier (two imports
   without a comma: alacritty showed a red error bar and ignored the file) is repaired at login.
+- **Super+1..9 and Super+Ctrl+1..9 work on a Belgian (AZERTY) keyboard.** niri matches the symbol a key gives
+  without Shift; on AZERTY the number row gives & é " ' ( § è ! ç, so the workspace keys did nothing (picard,
+  layout be from the installer).
 
 ### Technical Details
 - `cfg/keybinds.kdl` + `keybindings.txt`; `niri validate` passes.
@@ -15,10 +18,14 @@
   themes/noctalia.toml, opacity = 0.8) and puts the comma back in a broken one-line import (sed on "a"<spaces>"b").
   Checked with noctalia 5.6.0 apply.sh and tomllib: new file + apply.sh, old dms file + apply.sh + repair, all valid.
   A missing imported file is harmless (alacritty starts without an error bar).
+- 18 extra binds in cfg/keybinds.kdl (Mod+ampersand … Mod+ccedilla, and the Mod+Ctrl set), each doing the same as
+  its digit. Checked on picard: Mod+eacute moved super+2 from workspace 1 to 2; niri validate: config is valid. On
+  QWERTY only ' is unshifted (Super+' also goes to workspace 4; the key was free). keybindings.txt unchanged.
 
 ### Files Modified
 - `cfg/keybinds.kdl`, `keybindings.txt`
 - usr/bin/kiro-niri-noctalia-session
+- etc/skel/.config/kiro-niri-noctalia/cfg/keybinds.kdl
 
 ## 2026.12.03
 
